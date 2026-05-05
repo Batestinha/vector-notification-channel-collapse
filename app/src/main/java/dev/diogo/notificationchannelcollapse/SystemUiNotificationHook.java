@@ -58,7 +58,8 @@ final class SystemUiNotificationHook {
 
                         @Override
                         protected void afterHookedMethod(MethodHookParam param) {
-                            if (!Boolean.TRUE.equals(APPLYING_POLICY.get())) {
+                            if (!Boolean.TRUE.equals(APPLYING_POLICY.get())
+                                    && shouldForceExpanded(param.thisObject)) {
                                 applyExpansionPolicy(param.thisObject);
                             }
                         }
