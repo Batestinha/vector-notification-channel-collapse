@@ -28,9 +28,10 @@ The Settings hook injects the user-facing toggle into the existing notification 
 
 1. Install the release APK.
 2. Enable the module in Vector/LSPosed.
-3. Confirm the scopes include `android`, `com.android.settings`, and `com.android.systemui` for each Android profile where you use the module, including work profiles.
-4. Reboot the phone, or restart the scoped processes if your framework setup supports that safely.
-5. Open any notification channel behavior screen and set `Collapse notifications` as desired.
+3. For work profiles, install the module package for that profile too. With root/ADB, `tools/apply-lsposed-module-config.sh` does this with `pm install-existing --user ...` for every user/profile and inserts the LSPosed scope rows.
+4. Confirm the scopes include `android`, `com.android.settings`, and `com.android.systemui` for each Android profile where you use the module, including work profiles.
+5. Reboot the phone so Vector/LSPosed reloads the updated per-profile module install and scope state.
+6. Open any notification channel behavior screen and set `Collapse notifications` as desired.
 
 ## Build
 
@@ -63,4 +64,4 @@ app/build/outputs/apk/release/app-release.apk
 
 ## Release Status
 
-Version `1.0.1` has been tested on Pixel 7a with Vector/LSPosed loading hooks into Settings and SystemUI. The initial release line is intentionally narrow and focused on LineageOS/AOSP-style notification UI behavior.
+Version `1.0.2` has been tested on Pixel 7a with Vector/LSPosed loading hooks into Settings and SystemUI, including a work profile (`user 10`) after installing the module package for that profile. The initial release line is intentionally narrow and focused on LineageOS/AOSP-style notification UI behavior.
