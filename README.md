@@ -8,6 +8,23 @@ Minimal LSPosed module scaffold for experimenting with notification channel beha
 ./gradlew :app:assembleDebug
 ```
 
+For a signed release APK, create `local.properties` with:
+
+```properties
+releaseStoreFile=keystore/notification-channel-collapse-release.jks
+releaseStorePassword=...
+releaseKeyAlias=notification-channel-collapse
+releaseKeyPassword=...
+```
+
+Then build:
+
+```sh
+./gradlew :app:assembleRelease
+```
+
+The signed APK is written to `app/build/outputs/apk/release/app-release.apk`.
+
 The APK is a normal Android app with LSPosed metadata. LSPosed loads `dev.diogo.notificationchannelcollapse.HookEntry` from `assets/xposed_init`.
 
 ## Initial Scope
