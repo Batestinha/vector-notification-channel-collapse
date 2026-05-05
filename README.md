@@ -1,14 +1,46 @@
 # Notification Channel Collapse
 
-Minimal LSPosed module scaffold for experimenting with notification channel behavior on a Pixel 7a running LineageOS.
+Notification Channel Collapse is a Vector/LSPosed module for Android and LineageOS that adds a per-notification-channel **Collapse notifications** toggle to the existing system notification channel behavior screen.
+
+Vector is the newer name of the framework previously known as LSPosed. This module keeps LSPosed-compatible metadata and hooks so it can be loaded by current Vector/LSPosed installs that support legacy Xposed module entrypoints.
+
+## What It Does
+
+- Adds a native-looking `Collapse notifications` switch to each notification channel settings page.
+- Defaults the switch to on, preserving normal Android/SystemUI behavior.
+- When the switch is off for a channel, notifications from that package/channel are kept expanded in the notification shade.
+- Stores settings per Android user, app package, and notification channel ID.
+- Targets the system notification settings UI and SystemUI notification rows only.
+
+This was developed and tested on a Pixel 7a (`lynx`) running LineageOS 23.2.
+
+## Scope
+
+The module declares these default scopes:
+
+- `android`
+- `com.android.settings`
+- `com.android.systemui`
+
+The Settings hook injects the user-facing toggle into the existing notification category behavior screen. The SystemUI hook reads the stored channel setting and applies the expansion policy to matching notification rows.
+
+## Install
+
+1. Install the release APK.
+2. Enable the module in Vector/LSPosed.
+3. Confirm the scopes include `android`, `com.android.settings`, and `com.android.systemui`.
+4. Reboot the phone, or restart the scoped processes if your framework setup supports that safely.
+5. Open any notification channel behavior screen and set `Collapse notifications` as desired.
 
 ## Build
+
+Debug build:
 
 ```sh
 ./gradlew :app:assembleDebug
 ```
 
-For a signed release APK, create `local.properties` with:
+For a signed release APK, create an ignored `local.properties` file with:
 
 ```properties
 releaseStoreFile=keystore/notification-channel-collapse-release.jks
@@ -23,16 +55,12 @@ Then build:
 ./gradlew :app:assembleRelease
 ```
 
-The signed APK is written to `app/build/outputs/apk/release/app-release.apk`.
+The signed APK is written to:
 
-The APK is a normal Android app with LSPosed metadata. LSPosed loads `dev.diogo.notificationchannelcollapse.HookEntry` from `assets/xposed_init`.
+```text
+app/build/outputs/apk/release/app-release.apk
+```
 
-## Initial Scope
+## Release Status
 
-The default LSPosed scope list targets:
-
-- `android`
-- `com.android.settings`
-- `com.android.systemui`
-
-The Settings hook adds a per-channel `Collapse notifications` switch to the existing notification category behavior screen. The SystemUI hook reads that setting and starts matching notification rows collapsed by default.
+Version `1.0.0` has been tested on Pixel 7a with Vector/LSPosed loading hooks into Settings and SystemUI. The initial release is intentionally narrow and focused on LineageOS/AOSP-style notification UI behavior.

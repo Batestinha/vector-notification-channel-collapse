@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Notification Channel Collapse</string>
-    <string name="xposed_description">LSPosed module skeleton for Pixel 7a LineageOS notification channel behavior.</string>
+    <string name="xposed_description">Vector/LSPosed module that adds a per-channel Collapse notifications toggle to Android notification channel settings.</string>
 </resources>
